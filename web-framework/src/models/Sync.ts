@@ -1,8 +1,9 @@
 import axios, { AxiosPromise } from "axios";
 
 // Interface to ensure that the generic type T has an id property
+// This is necessary for the Sync class to work correctly with objects that may or may not have an id hence the optional id property in the HasId interface.
 interface HasId {
-  id: number;
+  id?: number;
 }
 
 export class Sync<T extends HasId> {
