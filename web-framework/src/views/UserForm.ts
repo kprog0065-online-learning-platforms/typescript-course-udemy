@@ -51,11 +51,17 @@ export class UserForm {
   bindEvents(fragment: DocumentFragment): void {
     const eventsMap = this.eventsMap();
 
-    for (let eventKey in eventsMap) {
+    for (const [eventKey, handler] of Object.entries(eventsMap)) {
       const [eventName, selector] = eventKey.split(":");
 
+      if (!eventName || !selector) {
+        throw new Error(
+          `Invalid event key "${eventKey}". Expected "event:selector".`,
+        );
+      }
+
       fragment.querySelectorAll(selector).forEach((element) => {
-        element.addEventListener(eventName, eventsMap[eventKey]);
+        element.addEventListener(eventName, handler);
       });
     }
   }
